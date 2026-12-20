@@ -11,8 +11,12 @@
 <meta property="og:title" content="xDeizs: монтаж и моушн">
 <meta property="og:description" content="Монтажёр, моушн-дизайнер и AI Engineer. Монтаж YouTube и Reels, 3D, звук и ИИ-пайплайны. Работал с Flanders (500K).">
 <meta property="og:url" content="https://xdeizs.com/">
-<meta property="og:image" content="https://xdeizs.com/media/showreel-v11.jpg">
+<meta property="og:image" content="https://xdeizs.com/media/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://xdeizs.com/media/og-cover.jpg">
 <link rel="canonical" href="https://xdeizs.com/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -166,12 +170,7 @@ const subs=new Set(),onFrame=f=>subs.add(f);let vel=0,py=scrollY;
 const range=(x,a,b)=>clamp((x-a)/(b-a)),ease=t=>1-Math.pow(1-t,3);
 const pinP=el=>{const r=el.getBoundingClientRect();return {p:clamp(-r.top/Math.max(1,r.height-innerHeight)),r}};
 function drive(el,fn){let last=-1;onFrame(()=>{const {p,r}=pinP(el);if(r.bottom<0||r.top>innerHeight)return;if(Math.abs(p-last)<.00005)return;last=p;fn(p)})}
-const CASES=[
-{id:'showreel',who:'Своя работа',title:'Шоурил студии',ava:'./media/showreel-v11.jpg',src:'./media/showreel-v11.mp4',poster:'./media/showreel-v11.jpg',desc:'Ролик-визитка: интерфейс продукта, 3D и анимация текста.'},
-{id:'archie',who:'Арчи',title:'Ролик от лица собаки',ava:'./media/archie-avatar.jpg',src:'./media/archie-voice-sfx.mp4',poster:'./media/archie-voice-sfx.jpg',v:1,desc:'Озвучка, звуки и подписи, шутки точно в ритм.'},
-{id:'flanders',who:'Flanders, 500K на YouTube',title:'Вставки для роликов',ava:'./media/flanders-avatar.jpg',src:'./media/flanders-reel.mp4',poster:'./media/flanders-reel.jpg',desc:'Графика и анимация под голос автора, три вставки одним роликом.'},
-{id:'dental',who:'Подкаст про зубы',title:'Подкаст, который не скучно смотреть',ava:'./media/dental-avatar.jpg',src:'./media/dental-podcast.mp4',poster:'./media/dental-podcast.jpg',desc:'3D-зуб, движение камеры и титры поверх разговора.'},
-];
+const CASES=[{"id":"showreel","who":"Своя работа","title":"Шоурил студии","ava":"./media/showreel-v11.jpg","src":"./media/showreel-v11.mp4","poster":"./media/showreel-v11.jpg","desc":"Ролик-визитка: интерфейс продукта, 3D и анимация текста."},{"id":"archie","who":"Арчи","title":"Ролик от лица собаки","ava":"./media/archie-avatar.jpg","src":"./media/archie-voice-sfx.mp4","poster":"./media/archie-voice-sfx.jpg","v":1,"desc":"Озвучка, звуки и подписи, шутки точно в ритм."},{"id":"flanders","who":"Flanders, 500K на YouTube","title":"Вставки для роликов","ava":"./media/flanders-avatar.jpg","src":"./media/flanders-reel.mp4","poster":"./media/flanders-reel.jpg","desc":"Графика и анимация под голос автора, три вставки одним роликом."},{"id":"dental","who":"Подкаст про зубы","title":"Подкаст, который не скучно смотреть","ava":"./media/dental-avatar.jpg","src":"./media/dental-podcast.mp4","poster":"./media/dental-podcast.jpg","desc":"3D-зуб, движение камеры и титры поверх разговора."}];
 const byId=Object.fromEntries(CASES.map(c=>[c.id,c]));
 const pad=n=>String(n).padStart(2,'0');
 $('#cases').style.height=Math.max(300,CASES.length*90+40)+'svh';
@@ -222,7 +221,7 @@ function fit(){wm.style.fontSize='100px';const avail=wm.parentElement.clientWidt
 const b=document.querySelector('#chrome feGaussianBlur');if(b)b.setAttribute('stdDeviation',(fs*.016).toFixed(2));const sp=document.querySelector('#chrome feSpecularLighting');if(sp)sp.setAttribute('surfaceScale',(fs*.022).toFixed(2));selBox(fs)}
 fit();document.fonts?.ready.then(fit);new ResizeObserver(fit).observe(wm.parentElement);
 const wmIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;wmIO.unobserve(wm);const ls=[...wm.querySelectorAll('.L')];if(CALM){wm.classList.add('on');return}ls.forEach(l=>l.style.visibility='hidden');wm.classList.add('on');ls.forEach((l,i)=>setTimeout(()=>l.style.visibility='',140+i*120))}),{rootMargin:'0px 0px -10% 0px'});wmIO.observe(wm);
-const msk=()=>'Москва, '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'});$('#clock').textContent=msk();setInterval(()=>$('#clock').textContent=msk(),30000);
+const msk=()=>"Москва, "+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'});$('#clock').textContent=msk();setInterval(()=>$('#clock').textContent=msk(),30000);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');e.preventDefault();let y=0;
 if(a.dataset.case!==undefined)y=caseY(+a.dataset.case);else if(h==='#cases')y=caseY(0);else if(h.length>1){const el=$(h);if(!el)return;y=el.getBoundingClientRect().top+scrollY-70}
 lenis?lenis.scrollTo(y,{duration:1.6}):scrollTo({top:y,behavior:'smooth'})});
