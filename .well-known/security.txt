@@ -1,4 +1,4 @@
-Contact: mailto:xdeizs@xdeizs.com
+Contact: mailto:xdeizswork@gmail.com
 Preferred-Languages: ru, en
 Canonical: https://xdeizs.com/.well-known/security.txt
 Expires: 2027-12-20T00:00:00.000Z
